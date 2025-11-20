@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using RazorPagesFilmes.Model;
 
 namespace RazorPagesFilmes.Data
 {
@@ -17,8 +18,9 @@ namespace RazorPagesFilmes.Data
                 entity.Property(e => e.Preco)
                 .HasDefaultValue(0));
 
-            modelBuilder.Entity<RazorPagesFilmes.Model.Filme>(entity =>
-                entity.Property(e => e.Avaliacao)
+            modelBuilder.Entity<RazorPagesFilmes.Model.Filme>(entity => entity
+                .ToTable(b => b.HasCheckConstraint("ck_avaliacao", "avaliacao >= 0 and avaliacao <= 10"))
+                .Property(e => e.Avaliacao)
                 .HasDefaultValue(0));
 
             base.OnModelCreating(modelBuilder);

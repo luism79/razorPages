@@ -60,7 +60,10 @@ namespace RazorPagesFilmes.Migrations
                     b.HasKey("Id")
                         .HasName("pk_filmes");
 
-                    b.ToTable("filmes", (string)null);
+                    b.ToTable("filmes", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_avaliacao", "avaliacao >= 0 and avaliacao <= 10");
+                        });
                 });
 #pragma warning restore 612, 618
         }
